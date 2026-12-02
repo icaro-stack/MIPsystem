@@ -5,34 +5,36 @@
 :root {
     --verde-escuro: #1b4332;
     --verde: #2d6a4f;
+    --verde-medio: #40916c;
     --verde-claro: #52b788;
     --verde-palido: #d8f3dc;
-    --verde-suave: #e8f5e9;
+    --verde-suave: #eef7f0;
 
     --fundo: #f4f7f6;
     --branco: #ffffff;
-    --cinza-claro: #f8f9fa;
+    --cinza-claro: #f8faf9;
 
-    --texto: #26332c;
-    --texto-secundario: #68736d;
+    --texto: #1f2d27;
+    --texto-secundario: #5c6b64;
     --texto-mutado: #8a9690;
 
-    --borda: #e1e8e4;
+    --borda: #dce5e0;
     --borda-foco: #52b788;
 
     --perigo: #dc3545;
+    --perigo-hover: #bb2d3b;
     --perigo-fundo: #fee2e2;
     --perigo-texto: #b91c1c;
 
     --sucesso: #2ea44f;
     --alerta: #e3a008;
 
-    --sombra-suave: 0 4px 15px rgba(0, 0, 0, 0.05);
-    --sombra-card: 0 10px 25px rgba(27, 67, 50, 0.08);
-    --sombra-modal: 0 20px 40px rgba(0, 0, 0, 0.2);
+    --sombra-suave: 0 4px 16px rgba(27, 67, 50, 0.04);
+    --sombra-card: 0 12px 28px rgba(27, 67, 50, 0.09);
+    --sombra-modal: 0 24px 48px rgba(15, 35, 26, 0.22);
 
     --raio-borda: 12px;
-    --transicao: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --transicao: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ==========================================================================
@@ -69,7 +71,7 @@ body {
     background: var(--fundo);
 }
 ::-webkit-scrollbar-thumb {
-    background: #bbb;
+    background: #c2cec8;
     border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -81,8 +83,9 @@ body {
    ========================================================================== */
 
 .navbar {
-    height: 70px;
-    background: var(--branco);
+    min-height: 72px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--borda);
     display: flex;
     align-items: center;
@@ -91,16 +94,18 @@ body {
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    box-shadow: 0 2px 12px rgba(27, 67, 50, 0.03);
 }
 
 .logo {
-    font-size: 24px;
+    font-size: 25px;
     font-weight: 800;
     color: var(--verde-escuro);
-    letter-spacing: -0.5px;
+    letter-spacing: -0.6px;
     cursor: pointer;
     user-select: none;
+    display: flex;
+    align-items: center;
 }
 
 .logo span {
@@ -110,138 +115,161 @@ body {
 .navbar nav {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 6px;
 }
 
 .navbar nav a {
     text-decoration: none;
     color: var(--texto);
-    padding: 8px 12px;
-    border-radius: var(--raio-borda);
+    padding: 8px 13px;
+    border-radius: 10px;
     font-size: 14px;
     font-weight: 600;
     transition: var(--transicao);
 }
 
 .navbar nav a:hover {
-    background: var(--verde-palido);
+    background: var(--verde-suave);
     color: var(--verde-escuro);
+}
+
+.navbar nav a.disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+    pointer-events: none;
 }
 
 .navbar .btn-profile {
     background: var(--verde);
     color: var(--branco);
     padding: 9px 18px;
+    margin-left: 6px;
+    box-shadow: 0 2px 8px rgba(45, 106, 79, 0.25);
 }
 
 .navbar .btn-profile:hover {
     background: var(--verde-escuro);
     color: var(--branco);
+    transform: translateY(-1px);
 }
 
 /* ==========================================================================
-   4. LAYOUT
+   4. LAYOUT PRINCIPAL
    ========================================================================== */
+
+.main-content {
+    flex: 1;
+    width: 100%;
+    padding: 36px 0 70px;
+}
 
 .container {
     width: min(1200px, 92%);
     margin: 0 auto;
-    padding: 40px 0 70px;
-    flex: 1;
 }
 
 .view-section {
     display: none;
-    animation: fadeIn 0.3s ease-in-out;
+    animation: fadeIn 0.28s ease-out;
 }
 
 .view-section.active {
     display: block;
 }
 
-.page-header {
-    text-align: center;
-    margin-bottom: 35px;
+/* ==========================================================================
+   5. BOTÕES GLOBAIS
+   ========================================================================== */
+
+.btn-primary,
+.btn-secondary,
+.btn-plan,
+.btn-view,
+.btn-chat,
+.btn-submit,
+.btn-edit,
+.btn-delete {
+    font-family: inherit;
+    transition: var(--transicao);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
 }
 
-.section-label {
-    display: inline-block;
+.btn-primary {
+    background: var(--verde);
+    color: var(--branco);
+    border: none;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 2px 8px rgba(45, 106, 79, 0.2);
+}
+
+.btn-primary:hover {
+    background: var(--verde-escuro);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(27, 67, 50, 0.28);
+}
+
+.btn-secondary {
+    background: var(--branco);
     color: var(--verde);
-    background: var(--verde-palido);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 15px;
+    border: 1.5px solid var(--verde);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
 }
 
-.page-header h1 {
+.btn-secondary:hover {
+    background: var(--verde-suave);
     color: var(--verde-escuro);
-    font-size: 34px;
-    font-weight: 800;
-    margin-bottom: 10px;
-}
-
-.page-header p {
-    color: var(--texto-secundario);
-    font-size: 16px;
-    max-width: 600px;
-    margin: 0 auto;
 }
 
 /* ==========================================================================
-   5. BUSCA E FILTROS
+   6. BUSCA E FILTROS (VITRINE)
    ========================================================================== */
 
-.search-panel {
+.search-filters {
     background: var(--branco);
     border: 1px solid var(--borda);
     padding: 18px;
     border-radius: 16px;
-    display: flex;
-    gap: 15px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 14px;
     margin-bottom: 30px;
     box-shadow: var(--sombra-suave);
 }
 
-.search-bar {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: var(--fundo);
-    border-radius: var(--raio-borda);
-    padding: 0 16px;
-}
-
-.search-bar input {
+.search-filters input,
+.search-filters select {
     width: 100%;
-    height: 48px;
-    border: none;
-    outline: none;
-    background: transparent;
+    height: 46px;
+    border: 1.5px solid var(--borda);
+    border-radius: 10px;
+    padding: 0 15px;
+    background: var(--cinza-claro);
+    color: var(--texto);
     font-size: 14px;
+    outline: none;
+    transition: var(--transicao);
 }
 
-.filters {
-    display: flex;
-    gap: 12px;
-}
-
-.filters select {
-    border: 1px solid var(--borda);
-    border-radius: var(--raio-borda);
-    padding: 0 16px;
-    height: 48px;
+.search-filters input:focus,
+.search-filters select:focus {
     background: var(--branco);
-    font-size: 14px;
-    outline: none;
+    border-color: var(--borda-foco);
+    box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.16);
 }
 
 /* ==========================================================================
-   6. CARDS DE AGRÔNOMOS
+   7. CARDS DE AGRÔNOMOS
    ========================================================================== */
 
 .agronomos-grid {
@@ -259,10 +287,12 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    box-shadow: var(--sombra-suave);
 }
 
 .agronomo-card:hover {
     transform: translateY(-4px);
+    border-color: var(--verde-claro);
     box-shadow: var(--sombra-card);
 }
 
@@ -270,65 +300,81 @@ body {
     display: flex;
     align-items: center;
     gap: 16px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 
 .card-avatar {
-    width: 58px;
-    height: 58px;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
     border-radius: 50%;
-    background: var(--verde-palido);
+    background: linear-gradient(135deg, var(--verde-palido), #b7e4c7);
     color: var(--verde-escuro);
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 800;
     font-size: 18px;
+    border: 2px solid var(--branco);
+    box-shadow: 0 3px 10px rgba(27, 67, 50, 0.1);
 }
 
 .card-name {
     color: var(--verde-escuro);
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 4px;
 }
 
 .card-specialty {
+    display: inline-block;
+    background: var(--verde-suave);
     color: var(--verde);
-    font-size: 13px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
     font-weight: 600;
 }
 
 .card-info {
     border-top: 1px solid var(--borda);
-    padding-top: 16px;
-    margin-top: 12px;
+    padding-top: 14px;
+    margin-top: 8px;
 }
 
 .card-info p {
     color: var(--texto-secundario);
-    font-size: 13px;
-    margin-bottom: 8px;
+    font-size: 13.5px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .card-actions {
     display: flex;
     gap: 10px;
-    margin-top: 20px;
+    margin-top: 18px;
 }
 
 .card-actions button {
     flex: 1;
-    padding: 11px;
-    border-radius: var(--raio-borda);
-    cursor: pointer;
+    padding: 10px 12px;
+    border-radius: 10px;
     font-weight: 600;
     font-size: 13px;
 }
 
 .btn-view {
-    border: 1px solid var(--verde);
+    border: 1.5px solid var(--verde);
     background: var(--branco);
     color: var(--verde);
+}
+
+.btn-view:hover {
+    background: var(--verde-suave);
+    color: var(--verde-escuro);
 }
 
 .btn-plan {
@@ -337,9 +383,18 @@ body {
     color: var(--branco);
 }
 
+.btn-plan:hover {
+    background: var(--verde-escuro);
+}
+
 .no-results {
+    background: var(--branco);
+    border: 1px dashed var(--borda);
+    border-radius: 16px;
+    color: var(--texto-secundario);
     text-align: center;
-    padding: 60px 20px;
+    padding: 50px 20px;
+    font-weight: 500;
 }
 
 .hidden {
@@ -347,16 +402,39 @@ body {
 }
 
 /* ==========================================================================
-   7. MÓDULOS DE TABELAS DE CRUD (Fazendas, Planos, Visitas, Ocorrências)
+   8. MÓDULOS DE TABELAS DE CRUD (Fazendas, Planos, Visitas, Ocorrências)
    ========================================================================== */
 
 .crud-container {
+    width: min(1200px, 92%);
+    margin: 0 auto;
     background: var(--branco);
     border: 1px solid var(--borda);
-    border-radius: 16px;
+    border-radius: 18px;
     overflow-x: auto;
-    padding: 24px;
+    padding: 28px;
     box-shadow: var(--sombra-suave);
+}
+
+.crud-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.crud-header h2,
+.crud-container > h2 {
+    color: var(--verde-escuro);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.crud-container > h2 {
+    margin-bottom: 20px;
 }
 
 .crud-table {
@@ -365,38 +443,42 @@ body {
     text-align: left;
 }
 
-.crud-table th, 
+.crud-table th,
 .crud-table td {
-    padding: 16px;
+    padding: 15px 16px;
     border-bottom: 1px solid var(--borda);
     font-size: 14px;
+    vertical-align: middle;
 }
 
 .crud-table th {
-    background-color: var(--fundo);
+    background-color: var(--cinza-claro);
     color: var(--verde-escuro);
     font-weight: 700;
     text-transform: uppercase;
-    font-size: 12px;
+    font-size: 11.5px;
+    letter-spacing: 0.4px;
+}
+
+.crud-table tbody tr {
+    transition: background-color 0.15s ease;
 }
 
 .crud-table tbody tr:hover {
-    background-color: #f9fbf9;
+    background-color: var(--verde-suave);
 }
 
-.crud-actions {
-    display: flex;
-    gap: 8px;
+.crud-table tbody tr:last-child td {
+    border-bottom: none;
 }
 
-.btn-edit, 
+.btn-edit,
 .btn-delete {
     border: none;
-    padding: 8px 14px;
-    border-radius: 6px;
-    cursor: pointer;
+    padding: 7px 13px;
+    border-radius: 8px;
     font-weight: 600;
-    font-size: 12px;
+    font-size: 12.5px;
 }
 
 .btn-edit {
@@ -404,73 +486,60 @@ body {
     color: var(--verde-escuro);
 }
 
+.btn-edit:hover {
+    background-color: #b7e4c7;
+}
+
 .btn-delete {
     background-color: var(--perigo-fundo);
     color: var(--perigo-texto);
 }
 
-.status-badge {
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 700;
-    display: inline-block;
-    text-transform: uppercase;
-}
-
-/* Status genéricos e específicos */
-.status-ativa, .status-ativo, .status-realizada, .status-resolvida {
-    background: #dcfce7;
-    color: #166534;
-}
-
-.status-inativa, .status-cancelado, .status-cancelada {
-    background: #f3f4f6;
-    color: #374151;
-}
-
-.status-negociacao, .status-agendada, .status-em_analise, .status-aberta {
-    background: #fef3c7;
-    color: #92400e;
-}
-
-.status-pausado {
-    background: #fee2e2;
-    color: #991b1b;
+.btn-delete:hover {
+    background-color: #fecaca;
 }
 
 /* ==========================================================================
-   8. PERFIL DETALHADO DO AGRÔNOMO
+   9. PERFIL DETALHADO DO AGRÔNOMO
    ========================================================================== */
 
-.profile-page {
-    max-width: 950px;
-    margin: 0 auto;
+.profile-detail {
+    max-width: 900px;
 }
 
 .btn-back {
-    border: none;
-    background: transparent;
+    border: 1px solid var(--borda);
+    background: var(--branco);
     color: var(--verde);
-    font-size: 15px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
+    transition: var(--transicao);
+}
+
+.btn-back:hover {
+    background: var(--verde-suave);
+    border-color: var(--verde-claro);
 }
 
 .profile-header {
-    background: linear-gradient(135deg, var(--verde-escuro), var(--verde));
+    background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde) 100%);
     border-radius: 20px;
-    padding: 35px;
+    padding: 36px;
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 26px;
     color: var(--branco);
+    box-shadow: var(--sombra-card);
 }
 
-.profile-avatar {
-    width: 95px;
-    height: 95px;
+.profile-avatar-large {
+    width: 92px;
+    height: 92px;
+    flex-shrink: 0;
     border-radius: 50%;
     background: var(--verde-palido);
     color: var(--verde-escuro);
@@ -479,291 +548,382 @@ body {
     justify-content: center;
     font-size: 32px;
     font-weight: 800;
+    border: 3px solid rgba(255, 255, 255, 0.3);
 }
 
-.profile-crea {
+.profile-header h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.profile-tag {
     display: inline-block;
-    background: rgba(255, 255, 255, 0.15);
-    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 4px 14px;
     border-radius: 20px;
     font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
 }
 
-.profile-content {
-    display: grid;
-    gap: 20px;
-    margin-top: 25px;
+.profile-header p {
+    font-size: 14px;
+    opacity: 0.92;
 }
 
-.profile-card {
+.profile-body {
     background: var(--branco);
-    border-radius: 16px;
-    padding: 28px;
     border: 1px solid var(--borda);
+    border-radius: 18px;
+    padding: 32px;
+    margin-top: 22px;
+    box-shadow: var(--sombra-suave);
 }
 
-.profile-info-grid {
+.profile-body h3 {
+    color: var(--verde-escuro);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    margin-top: 22px;
+}
+
+.profile-body h3:first-child {
+    margin-top: 0;
+}
+
+.profile-body p {
+    color: var(--texto-secundario);
+    font-size: 15px;
+}
+
+.profile-body ul {
+    list-style: none;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
 }
 
-.profile-info-item {
-    background: var(--fundo);
-    padding: 18px;
-    border-radius: var(--raio-borda);
-}
-
-.profile-info-item span {
-    display: block;
-    color: var(--texto-mutado);
-    font-size: 12px;
-    text-transform: uppercase;
+.profile-body li {
+    background: var(--cinza-claro);
+    border: 1px solid var(--borda);
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    color: var(--texto);
 }
 
 .profile-actions {
     display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 15px;
+    gap: 14px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--borda);
 }
 
 .profile-actions button {
-    padding: 12px 24px;
-    border-radius: var(--raio-borda);
+    flex: 1;
+    padding: 13px 22px;
+    border-radius: 12px;
     font-weight: 600;
-    cursor: pointer;
+    font-size: 14.5px;
 }
 
-.btn-primary {
-    background: var(--verde);
-    color: var(--branco);
-    border: none;
-}
-
-.btn-secondary {
+.btn-chat {
     background: var(--branco);
     color: var(--verde);
-    border: 1px solid var(--verde);
+    border: 1.5px solid var(--verde);
+}
+
+.btn-chat:hover {
+    background: var(--verde-suave);
 }
 
 /* ==========================================================================
-   9. CHAT
+   10. CHAT
    ========================================================================== */
 
 .chat-container {
-    max-width: 850px;
+    width: min(820px, 92%);
     margin: 0 auto;
     background: var(--branco);
     border: 1px solid var(--borda);
     border-radius: 18px;
     overflow: hidden;
+    box-shadow: var(--sombra-card);
 }
 
 .chat-header {
-    padding: 20px;
+    padding: 18px 24px;
     background: var(--verde-escuro);
     color: var(--branco);
     display: flex;
-    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
 }
 
-.online-dot {
-    width: 10px;
-    height: 10px;
-    display: inline-block;
-    border-radius: 50%;
-    background: #52b788;
-    margin-right: 8px;
+.chat-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.chat-status-online {
+    color: var(--verde-claro);
+    font-size: 14px;
 }
 
 .chat-messages {
-    height: 440px;
-    padding: 25px;
+    height: 420px;
+    padding: 24px;
     overflow-y: auto;
-    background: #f7faf8;
+    background: #f6faf7;
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
 .message {
-    max-width: 70%;
-    padding: 13px 18px;
+    max-width: 72%;
+    padding: 12px 17px;
     border-radius: 16px;
     font-size: 14px;
+    line-height: 1.5;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
 }
 
 .message.received {
     background: var(--branco);
     border: 1px solid var(--borda);
+    border-bottom-left-radius: 4px;
     align-self: flex-start;
 }
 
 .message.sent {
     background: var(--verde);
     color: var(--branco);
+    border-bottom-right-radius: 4px;
     align-self: flex-end;
 }
 
-.chat-input {
+.chat-input-box {
     display: flex;
     gap: 12px;
-    padding: 18px;
+    padding: 16px 20px;
+    background: var(--branco);
     border-top: 1px solid var(--borda);
 }
 
-.chat-input input {
+.chat-input-box input {
     flex: 1;
-    border: 1px solid var(--borda);
-    border-radius: var(--raio-borda);
+    border: 1.5px solid var(--borda);
+    border-radius: 10px;
     padding: 12px 16px;
+    font-size: 14px;
     outline: none;
+    transition: var(--transicao);
 }
 
-.chat-input button {
+.chat-input-box input:focus {
+    border-color: var(--borda-foco);
+    box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.16);
+}
+
+.chat-input-box button {
     border: none;
     background: var(--verde);
     color: var(--branco);
     padding: 0 24px;
-    border-radius: var(--raio-borda);
+    border-radius: 10px;
     font-weight: 600;
+    font-size: 14px;
     cursor: pointer;
+    transition: var(--transicao);
+}
+
+.chat-input-box button:hover {
+    background: var(--verde-escuro);
 }
 
 /* ==========================================================================
-   10. AUTENTICAÇÃO E MODAIS
+   11. AUTENTICAÇÃO (LOGIN E CADASTRO)
    ========================================================================== */
 
 .auth-container {
-    max-width: 550px;
-    margin: 0 auto;
+    width: min(490px, 92%);
+    margin: 10px auto;
 }
 
 .auth-box {
     background: var(--branco);
     border: 1px solid var(--borda);
-    border-radius: 20px;
-    padding: 40px;
+    border-radius: 22px;
+    padding: 38px 36px;
+    box-shadow: var(--sombra-card);
 }
 
-.auth-logo {
+.auth-box h2 {
     text-align: center;
     color: var(--verde-escuro);
-    font-size: 26px;
+    font-size: 25px;
     font-weight: 800;
-    margin-bottom: 20px;
+    margin-bottom: 6px;
 }
 
-.auth-logo span {
-    color: var(--verde-claro);
+.auth-subtitle {
+    text-align: center;
+    color: var(--texto-secundario);
+    font-size: 14px;
+    margin-bottom: 24px;
 }
 
-.auth-mode {
+.auth-modes {
     display: grid;
     grid-template-columns: 1fr 1fr;
     background: var(--fundo);
-    padding: 4px;
-    border-radius: 10px;
-    margin-bottom: 22px;
+    padding: 5px;
+    border-radius: 12px;
+    margin-bottom: 18px;
 }
 
-.auth-mode-btn {
+.btn-mode {
     border: none;
     background: transparent;
     padding: 10px;
-    border-radius: 8px;
+    border-radius: 9px;
     cursor: pointer;
     font-weight: 600;
+    font-size: 14px;
     color: var(--texto-secundario);
+    transition: var(--transicao);
 }
 
-.auth-mode-btn.active {
+.btn-mode.active {
     background: var(--branco);
     color: var(--verde-escuro);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-.user-type-selector {
+.user-types {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    gap: 10px;
     margin-bottom: 22px;
 }
 
 .btn-type {
-    border: 1px solid var(--borda);
+    border: 1.5px solid var(--borda);
     background: var(--branco);
-    padding: 12px;
+    color: var(--texto-secundario);
+    padding: 11px;
     border-radius: 10px;
     cursor: pointer;
     font-weight: 600;
+    font-size: 13.5px;
+    transition: var(--transicao);
+}
+
+.btn-type:hover {
+    border-color: var(--verde-claro);
 }
 
 .btn-type.active {
-    background: var(--verde-palido);
+    background: var(--verde-suave);
+    border-color: var(--verde);
     color: var(--verde-escuro);
 }
 
-.form-group {
-    margin-bottom: 18px;
+/* ==========================================================================
+   12. FORMULÁRIOS E INPUTS (AUTH & MODAIS)
+   ========================================================================== */
+
+.input-group {
+    margin-bottom: 16px;
 }
 
-.form-group label {
+.input-group label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     color: var(--verde-escuro);
     font-weight: 600;
     font-size: 13px;
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea {
+.input-group input,
+.input-group select,
+.input-group textarea {
     width: 100%;
-    border: 1px solid var(--borda);
+    border: 1.5px solid var(--borda);
     border-radius: 10px;
-    padding: 12px 14px;
+    padding: 11px 14px;
     font-size: 14px;
+    font-family: inherit;
+    color: var(--texto);
+    background: var(--branco);
     outline: none;
+    transition: var(--transicao);
 }
 
-.form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+    border-color: var(--borda-foco);
+    box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.16);
 }
 
-.password-field {
+.password-wrapper {
     position: relative;
 }
 
-.password-field button {
+.password-wrapper input {
+    padding-right: 42px;
+}
+
+.password-wrapper button {
     position: absolute;
-    right: 8px;
+    right: 10px;
     top: 50%;
     transform: translateY(-50%);
     border: none;
     background: transparent;
     cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
 }
 
-.auth-submit {
+.password-wrapper button:hover {
+    opacity: 1;
+}
+
+.btn-submit {
     width: 100%;
     border: none;
     background: var(--verde);
     color: var(--branco);
-    padding: 14px;
-    border-radius: 10px;
-    cursor: pointer;
+    padding: 13px;
+    border-radius: 11px;
     font-size: 15px;
     font-weight: 700;
+    margin-top: 6px;
+    box-shadow: 0 4px 12px rgba(45, 106, 79, 0.22);
 }
 
-/* MODAIS */
+.btn-submit:hover {
+    background: var(--verde-escuro);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   13. MODAIS
+   ========================================================================== */
+
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(15, 35, 26, 0.58);
     backdrop-filter: blur(4px);
     display: none;
     align-items: center;
@@ -774,137 +934,143 @@ body {
 
 .modal-overlay.show {
     display: flex;
+    animation: fadeIn 0.2s ease-out;
 }
 
-.modal {
-    width: min(600px, 100%);
+.modal-content {
+    width: min(520px, 100%);
     max-height: 90vh;
     overflow-y: auto;
     background: var(--branco);
+    border: 1px solid var(--borda);
     border-radius: 20px;
-    padding: 35px;
+    padding: 32px;
     position: relative;
+    box-shadow: var(--sombra-modal);
 }
 
-.modal-close {
-    position: absolute;
-    right: 20px;
-    top: 20px;
-    border: none;
-    background: transparent;
-    font-size: 26px;
-    cursor: pointer;
+.modal-content h3 {
+    color: var(--verde-escuro);
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--borda);
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--borda);
 }
 
-@media (max-width: 992px) {
-    .agronomos-grid { grid-template-columns: repeat(2, 1fr); }
-}
+/* ==========================================================================
+   14. PERFIL DO USUÁRIO LOGADO
+   ========================================================================== */
 
-@media (max-width: 768px) {
-    .navbar { height: auto; padding: 15px; flex-direction: column; gap: 15px; }
-    .agronomos-grid { grid-template-columns: 1fr; }
-    .form-row { grid-template-columns: 1fr; }
-}
-/* =====================================================
-   PERFIL DO USUÁRIO & NAVEGAÇÃO BLOQUEADA
-===================================================== */
 .user-profile-page {
-    max-width: 750px;
-    margin: 30px auto;
-    padding: 0 15px;
+    width: min(720px, 92%);
+    margin: 10px auto;
 }
 
 .user-profile-header {
     display: flex;
     align-items: center;
     gap: 20px;
-    background: #ffffff;
-    padding: 25px 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    margin-bottom: 20px;
-    border: 1px solid #eef2f5;
+    background: linear-gradient(135deg, var(--verde-escuro), var(--verde));
+    color: var(--branco);
+    padding: 28px 32px;
+    border-radius: 18px;
+    box-shadow: var(--sombra-card);
+    margin-bottom: 22px;
 }
 
 .user-avatar {
-    width: 65px;
-    height: 65px;
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
     border-radius: 50%;
-    background: #2e7d32;
-    color: #ffffff;
+    background: var(--verde-palido);
+    color: var(--verde-escuro);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.6rem;
-    font-weight: 700;
-    box-shadow: 0 3px 8px rgba(46, 125, 50, 0.3);
+    font-size: 1.55rem;
+    font-weight: 800;
+    border: 3px solid rgba(255, 255, 255, 0.25);
 }
 
 .user-profile-header h1 {
-    font-size: 1.5rem;
-    color: #1a252f;
-    margin: 0 0 5px 0;
+    font-size: 1.45rem;
+    font-weight: 800;
+    margin-bottom: 4px;
 }
 
 .user-profile-header p {
-    color: #666;
-    margin: 0;
-    font-size: 0.95rem;
+    opacity: 0.9;
+    font-size: 0.92rem;
 }
 
 .user-profile-card {
-    background: #ffffff;
-    padding: 25px 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    border: 1px solid #eef2f5;
+    background: var(--branco);
+    padding: 28px 32px;
+    border-radius: 18px;
+    box-shadow: var(--sombra-suave);
+    border: 1px solid var(--borda);
 }
 
 .user-profile-card h2 {
-    font-size: 1.2rem;
-    color: #1a252f;
+    font-size: 1.15rem;
+    color: var(--verde-escuro);
+    font-weight: 700;
     margin-bottom: 18px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #f0f4f8;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.profile-info p {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--cinza-claro);
+    font-size: 14.5px;
+    color: var(--texto);
+}
+
+.profile-info p:last-child {
+    border-bottom: none;
+}
+
+.profile-info strong {
+    color: var(--verde-escuro);
+    display: inline-block;
+    min-width: 130px;
 }
 
 .logout-btn {
-    margin-top: 25px;
+    margin-top: 24px;
     width: 100%;
     padding: 12px;
-    background-color: #e74c3c;
-    color: #ffffff;
+    background-color: var(--perigo);
+    color: var(--branco);
     border: none;
-    border-radius: 8px;
-    font-size: 0.95rem;
+    border-radius: 10px;
+    font-size: 14.5px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.1s ease;
+    transition: var(--transicao);
 }
 
 .logout-btn:hover {
-    background-color: #c0392b;
-}
-
-.logout-btn:active {
-    transform: scale(0.99);
-}
-
-/* Estado de link desabilitado na navbar quando não autenticado */
-.navbar nav a.disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    pointer-events: none;
+    background-color: var(--perigo-hover);
+    transform: translateY(-1px);
 }
 
 /* ==========================================================================
-   11. TOAST NOTIFICATIONS E LOADING (Refinamento PWI)
+   15. TOAST NOTIFICATIONS E LOADING
    ========================================================================== */
+
 #toast-container {
     position: fixed;
     bottom: 25px;
@@ -912,20 +1078,20 @@ body {
     z-index: 9999;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
 
 .toast {
     background: var(--branco);
     border-left: 5px solid var(--verde);
     color: var(--texto);
-    padding: 16px 24px;
-    border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    padding: 15px 22px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
     font-weight: 600;
     font-size: 14px;
     transform: translateX(120%);
-    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transition: transform 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
 .toast.show {
@@ -951,12 +1117,79 @@ body {
     left: 50%;
     margin-top: -9px;
     margin-left: -9px;
-    border: 3px solid rgba(255,255,255,0.3);
+    border: 3px solid rgba(255, 255, 255, 0.3);
     border-top-color: var(--branco);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
 }
 
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 @keyframes spin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================================================
+   16. RESPONSIVIDADE
+   ========================================================================== */
+
+@media (max-width: 992px) {
+    .agronomos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .search-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-filters input {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        height: auto;
+        padding: 14px 4%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navbar nav {
+        justify-content: center;
+    }
+
+    .agronomos-grid,
+    .search-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-header,
+    .user-profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-actions,
+    .crud-header,
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .auth-box,
+    .modal-content,
+    .crud-container {
+        padding: 24px 20px;
+    }
 }
