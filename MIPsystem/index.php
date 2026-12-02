@@ -13,7 +13,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- TOAST CONTAINER PWI REFINAMENTO -->
+    <!-- TOAST CONTAINER -->
     <div id="toast-container"></div>
 
     <!-- NAVBAR PRINCIPAL -->
@@ -25,7 +25,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <a href="#" onclick="showSection('view-crud-planos'); renderPlanos(); return false;">Planos</a>
             <a href="#" onclick="showSection('view-crud-visitas'); renderVisitas(); return false;">Visitas</a>
             <a href="#" onclick="showSection('view-crud-ocorrencias'); renderOcorrencias(); return false;">Ocorrências</a>
-            <a href="#" onclick="showSection('view-chat'); return false;">Conversas (demo)</a>
+            <a href="#" onclick="showSection('view-chat'); carregarConversas(); return false;">Conversas</a>
             <a href="#" onclick="showSection('view-relatorios'); renderRelatorios(); return false;">Relatórios</a>
             <a href="#" onclick="showSection('view-auth'); return false;" class="btn-profile">Perfil / Entrar</a>
         </nav>
@@ -92,15 +92,26 @@ if (session_status() === PHP_SESSION_NONE) {
                                 <input type="text" id="cadCrea" placeholder="Ex: CREA-SP 123456">
                             </div>
                             <div class="input-group">
+                                <label for="cadUf">UF de Atuação</label>
+                                <select id="cadUf">
+                                    <option value="SP">SP</option>
+                                    <option value="MG">MG</option>
+                                    <option value="PR">PR</option>
+                                    <option value="MT">MT</option>
+                                    <option value="GO">GO</option>
+                                    <option value="BA">BA</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
                                 <label for="cadEspecialidade">Especialidade</label>
                                 <input type="text" id="cadEspecialidade" placeholder="Ex: Soja e Milho">
                             </div>
                         </div>
 
                         <div class="input-group">
-                            <label for="cadSenha">Senha</label>
+                            <label for="cadSenha">Senha (mínimo 8 caracteres)</label>
                             <div class="password-wrapper">
-                                <input type="password" id="cadSenha" placeholder="Crie uma senha" required>
+                                <input type="password" id="cadSenha" placeholder="Crie uma senha" minlength="8" required>
                                 <button type="button" onclick="togglePassword('cadSenha', this)">👁</button>
                             </div>
                         </div>
@@ -197,13 +208,14 @@ if (session_status() === PHP_SESSION_NONE) {
         <!-- 5. CHAT / CONVERSAS -->
         <section id="view-chat" class="view-section">
             <div class="chat-container">
-                <div class="chat-header">
-                    <span class="chat-status-online">●</span>
-                    <h3 id="chatAgronomoNome">Conversa com Engenheiro Agrônomo</h3>
+                <div class="chat-header" style="justify-content: space-between; flex-wrap: wrap;">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span class="chat-status-online">●</span>
+                        <h3 id="chatAgronomoNome">Conversas</h3>
+                    </div>
+                    <select id="chatConversaSelect" onchange="selecionarConversa(this.value)" style="padding:6px 12px; border-radius:8px; border:none; font-size:13px;"></select>
                 </div>
-                <div id="chatMessages" class="chat-messages">
-                    <div class="message received">Olá! Como posso ajudar na sua lavoura hoje?</div>
-                </div>
+                <div id="chatMessages" class="chat-messages"></div>
                 <div class="chat-input-box">
                     <input type="text" id="chatInput" placeholder="Digite sua mensagem..." onkeydown="if(event.key==='Enter') enviarMensagem()">
                     <button onclick="enviarMensagem()">Enviar</button>
@@ -216,7 +228,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <div class="crud-container">
                 <div class="crud-header">
                     <h2>Gerenciar Fazendas</h2>
-                    <button class="btn-primary" onclick="abrirModalFazenda()">+ Nova Fazenda</button>
+                    <button class="btn-primary only-produtor" onclick="abrirModalFazenda()">+ Nova Fazenda</button>
                 </div>
                 <table class="crud-table">
                     <thead>
@@ -239,14 +251,14 @@ if (session_status() === PHP_SESSION_NONE) {
             <div class="crud-container">
                 <div class="crud-header">
                     <h2>Planos de Manejo</h2>
-                    <button class="btn-primary" onclick="abrirModalPlano()">+ Novo Plano</button>
+                    <button class="btn-primary only-produtor" onclick="abrirModalPlano()">+ Novo Plano</button>
                 </div>
                 <table class="crud-table">
                     <thead>
                         <tr>
                             <th>ID</th>
                             <th>Fazenda</th>
-                            <th>Agrônomo</th>
+                            <th>Profissional / Produtor</th>
                             <th>Valor</th>
                             <th>Visitas</th>
                             <th>Status</th>
@@ -286,7 +298,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <div class="crud-container">
                 <div class="crud-header">
                     <h2>Ocorrências na Lavoura</h2>
-                    <button class="btn-primary" onclick="abrirModalOcorrencia()">+ Registrar Ocorrência</button>
+                    <button class="btn-primary only-produtor" onclick="abrirModalOcorrencia()">+ Registrar Ocorrência</button>
                 </div>
                 <table class="crud-table">
                     <thead>
@@ -304,23 +316,37 @@ if (session_status() === PHP_SESSION_NONE) {
             </div>
         </section>
 
-        <section id="view-relatorios" class="view-section"><div class="crud-container"><h2>Relatórios — BD II</h2><div id="relatorioConteudo"></div></div></section>
+        <!-- 10. RELATÓRIOS BD II -->
+        <section id="view-relatorios" class="view-section">
+            <div class="crud-container">
+                <h2>Relatórios — BD II</h2>
+                <div id="relatorioConteudo"></div>
+            </div>
+        </section>
     </main>
 
     <!-- MODAIS DE CRUD E SOLICITAÇÃO -->
 
-    <!-- Modal Solicitar Plano -->
+    <!-- Modal Solicitar Plano (Vitrine) -->
     <div id="planModal" class="modal-overlay" onclick="fecharModal(event)">
         <div class="modal-content">
             <h3>Solicitar Plano com <span id="modalAgronomoNome"></span></h3>
             <form onsubmit="enviarSolicitacaoPlano(event)">
                 <div class="input-group">
-                    <label>Nome da Fazenda/Propriedade</label>
-                    <input type="text" id="planoFazenda" required placeholder="Ex: Fazenda Santa Cruz">
+                    <label>Fazenda Cadastrada</label>
+                    <select id="planoRapidoFazenda" required></select>
                 </div>
                 <div class="input-group">
-                    <label>Cultura/Área Estimada (ha)</label>
-                    <input type="text" placeholder="Ex: Soja - 150 ha" required>
+                    <label>Valor Proposto (R$)</label>
+                    <input type="number" step="0.01" id="planoRapidoValor" required placeholder="Ex: 2500.00">
+                </div>
+                <div class="input-group">
+                    <label>Quantidade de Visitas Previstas</label>
+                    <input type="number" id="planoRapidoVisitas" min="1" value="4" required>
+                </div>
+                <div class="input-group">
+                    <label>Cultura / Observações</label>
+                    <textarea id="planoRapidoDescricao" rows="2" placeholder="Ex: Manejo preventivo na cultura de Soja (150 ha)"></textarea>
                 </div>
                 <div class="modal-actions">
                     <button type="button" class="btn-secondary" onclick="fecharModal()">Cancelar</button>
@@ -388,13 +414,21 @@ if (session_status() === PHP_SESSION_NONE) {
                     <label>Qtd. de Visitas Previstas</label>
                     <input type="number" id="planoQtdVisitas" required>
                 </div>
-                <div class="input-group"><label>Data de início</label><input type="date" id="planoDataInicio" required></div>
-                <div class="input-group"><label>Periodicidade das visitas</label><input type="text" id="planoPeriodicidade" value="Mensal" required></div>
+                <div class="input-group">
+                    <label>Data de início</label>
+                    <input type="date" id="planoDataInicio" required>
+                </div>
+                <div class="input-group">
+                    <label>Periodicidade das visitas</label>
+                    <input type="text" id="planoPeriodicidade" value="Mensal" required>
+                </div>
                 <div class="input-group">
                     <label>Status</label>
                     <select id="planoStatus">
                         <option value="NEGOCIACAO">NEGOCIAÇÃO</option>
+                        <option value="AGUARDANDO_PAGAMENTO">AGUARDANDO PAGAMENTO</option>
                         <option value="ATIVO">ATIVO</option>
+                        <option value="PAUSADO">PAUSADO</option>
                         <option value="CONCLUIDO">CONCLUÍDO</option>
                         <option value="CANCELADO">CANCELADO</option>
                     </select>
@@ -429,6 +463,7 @@ if (session_status() === PHP_SESSION_NONE) {
                     <select id="visitaStatus">
                         <option value="AGENDADA">AGENDADA</option>
                         <option value="REALIZADA">REALIZADA</option>
+                        <option value="CONFIRMADA">CONFIRMADA</option>
                         <option value="CANCELADA">CANCELADA</option>
                     </select>
                 </div>
@@ -446,10 +481,9 @@ if (session_status() === PHP_SESSION_NONE) {
             <h3 id="tituloModalOcorrencia">Registrar Ocorrência</h3>
             <form onsubmit="salvarOcorrencia(event)">
                 <div class="input-group">
-                    <label>Fazenda</label>
+                    <label>Plano / Fazenda</label>
                     <select id="ocorrenciaFazenda" required></select>
                 </div>
-
                 <div class="input-group">
                     <label>Descrição do Problema / Praga</label>
                     <textarea id="ocorrenciaDescricao" rows="3" required></textarea>
@@ -460,6 +494,7 @@ if (session_status() === PHP_SESSION_NONE) {
                         <option value="ABERTA">ABERTA</option>
                         <option value="EM_ANALISE">EM ANÁLISE</option>
                         <option value="RESOLVIDA">RESOLVIDA</option>
+                        <option value="CANCELADA">CANCELADA</option>
                     </select>
                 </div>
                 <div class="modal-actions">
